@@ -45,4 +45,4 @@ The plugin checks `received` first, then the following rules in order. Only the 
 
 ## Delivery
 
-On success the plugin inserts a row in `bokr_award_record` and runs `actions` for the player with `&behavior` set to `all`. The sample `tell` only sends a message. Replace it with a tested reward script. Script failure leaves the record intact, so verify delivery before compensating.
+On success the plugin inserts a row in `bokr_award_record` and runs `actions` for the player with `&behavior` set to `all`. The sample `tell` only sends a message. Replace it with a tested reward script (for example, calling [InterData Kether actions](interdata/en/scripting.md) to grant points; see [Plugin Integrations](integrations.md)). Script failure leaves the record intact, so verify delivery before compensating.

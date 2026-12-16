@@ -45,4 +45,4 @@ bvids:
 
 ## 发放奖励
 
-通过后先写入 `bokr_award_record`，再以玩家为执行对象运行 `actions`，此时 `&behavior` 为 `all`。上面的 `tell` 只发送消息。正式使用前请换成已验证的奖励脚本。脚本失败不会自动撤销记录，请核对到账情况再补发。
+通过后先写入 `bokr_award_record`，再以玩家为执行对象运行 `actions`，此时 `&behavior` 为 `all`。上面的 `tell` 只发送消息。正式使用前请换成已验证的奖励脚本（例如调用 [InterData Kether 动作](interdata/zh/scripting.md)发放积分，详见[插件联动](integrations.md)）。脚本失败不会自动撤销记录，请核对到账情况再补发。

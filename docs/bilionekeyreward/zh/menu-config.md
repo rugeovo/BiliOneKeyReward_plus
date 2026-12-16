@@ -6,7 +6,7 @@ order: 7
 
 # 扫码菜单
 
-编辑 `plugins/BiliOneKeyReward/menus/login.yml`。插件通过 InterMenu API 注册此窗口，无需再复制到 InterMenu 的菜单目录。
+编辑 `plugins/BiliOneKeyReward/menus/login.yml`。插件通过 [InterMenu API](intermenu/zh/api.md) 注册此窗口，无需再复制到 InterMenu 的菜单目录；布局与子图标语法遵循 [InterMenu 菜单配置](intermenu/zh/menu-config.md)（自定义活动菜单接入见[插件联动](integrations.md)）。
 
 ## 默认布局
 

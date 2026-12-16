@@ -6,7 +6,7 @@ order: 7
 
 # Login Menu
 
-Edit `plugins/BiliOneKeyReward/menus/login.yml`. The plugin registers this window through the InterMenu API. No copy is needed in InterMenu's menu folder.
+Edit `plugins/BiliOneKeyReward/menus/login.yml`. The plugin registers this window through the [InterMenu API](intermenu/en/api.md). No copy is needed in InterMenu's menu folder; layout and sub-icon syntax follow [InterMenu Menu Configuration](intermenu/en/menu-config.md) (see [Plugin Integrations](integrations.md) for custom campaign menus).
 
 ## Default layout
 

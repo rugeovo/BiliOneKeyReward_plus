@@ -20,4 +20,4 @@ Install PlaceholderAPI to use these variables. Both return the text `true` or `f
 /papi parse me %bokr_receive_state:BV17L411J7HD%
 ```
 
-Both return `false` without a session. Check login first and then the claim record. Login reads local state without validating credentials remotely. Claim status queries the database, so avoid frequent refreshes.
+Both return `false` without a session. When wiring [InterMenu sub-icons](intermenu/en/menu-config.md), check login first and then the claim record (see [Plugin Integrations](integrations.md)). Login reads local state without validating credentials remotely. Claim status queries the database, so avoid frequent refreshes.

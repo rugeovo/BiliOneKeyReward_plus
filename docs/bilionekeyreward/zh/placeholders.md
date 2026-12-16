@@ -20,4 +20,4 @@ order: 8
 /papi parse me %bokr_receive_state:BV17L411J7HD%
 ```
 
-未登录时两个变量都返回 `false`。展示按钮时先判断登录状态，再检查领取记录。登录变量不向 B 站实时验证凭证，领取变量会查询数据库，请避免高频刷新。
+未登录时两个变量都返回 `false`。在 [InterMenu 多状态图标](intermenu/zh/menu-config.md)中展示按钮时先判断登录状态，再检查领取记录（详见[插件联动](integrations.md)）。登录变量不向 B 站实时验证凭证，领取变量会查询数据库，请避免高频刷新。

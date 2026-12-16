@@ -8,7 +8,7 @@ order: 1
 
 ## Server setup
 
-The default setup uses Paper 1.21.11, Java 21, InterMenu with API v1 and external item support, CraftEngine 26.11 and a Java Edition 1.21.11 client. Install PlaceholderAPI for [placeholders](placeholders.md).
+The default setup uses Paper 1.21.11, Java 21, [InterMenu](intermenu/en/install.md) with [API v1](intermenu/en/api.md) and external item support, CraftEngine 26.11 and a Java Edition 1.21.11 client. Install PlaceholderAPI for [placeholders](placeholders.md).
 
 1.  Stop the server and put `build/libs/BiliOneKeyReward-1.0-SNAPSHOT.jar` and the required plugins in `plugins/`. Install the full InterMenu plugin. The API JAR in `libs/` is for compilation only.
 2.  Start the server and check for `config.yml`, `lang.yml` and `menus/login.yml` in `plugins/BiliOneKeyReward/`. Allow HTTPS access to `passport.bilibili.com` and `api.bilibili.com`.

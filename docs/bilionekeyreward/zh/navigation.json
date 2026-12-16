@@ -98,10 +98,18 @@
       "markdownId": "placeholders"
     },
     {
+      "id": "integrations",
+      "title": "插件联动",
+      "parentId": null,
+      "order": 9,
+      "level": 0,
+      "markdownId": "integrations"
+    },
+    {
       "id": "10",
       "title": "常见问题",
       "parentId": null,
-      "order": 9,
+      "order": 10,
       "level": 0,
       "markdownId": "faq"
     }
@@ -154,6 +162,10 @@
     "placeholders": {
       "id": "placeholders",
       "title": "占位符"
+    },
+    "integrations": {
+      "id": "integrations",
+      "title": "插件联动"
     },
     "faq": {
       "id": "faq",
