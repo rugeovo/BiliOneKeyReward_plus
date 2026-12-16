@@ -1,0 +1,5 @@
+author: ruge
+version: "${version}"
+description: "BiliOneKeyReward | QR login menu for Minecraft 1.21.11"
+namespace: bokr
+enable: true

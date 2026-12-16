@@ -1,0 +1,21 @@
+prefix: "&3[BiliOneKeyReward]"
+login:
+  true: "{prefix} &7当前账户已成功绑定B站 &e{userID} &7账户"
+  #绑定失败可能有以下原因
+  # 1. B站 接口更换
+  # 2. 未在规定时间内，进行账户授权
+  # 3. 服务器没有网络
+  # 4. 超时
+  false: "{prefix} &7当前扫码绑定账户失败!"
+reload: "{prefix} &7配置文件 &a{fileName} &7发生变动，已自动重载"
+
+getBvidFalse: "{prefix} &7获取视频信息失败，请检查 &6config.yml &7中配置是否正确"
+
+getUserFalse: "{prefix} &7获取用户对视频的操作失败，请检查视频 &abvid &7是否正确"
+
+getAwardRecordFalse: "{prefix} &7该绑定的B站用户已经领取过该视频奖励了，无法重复领取!"
+rateLimit:
+  busy: "{prefix} &e登录请求处理中，请稍候"
+  cooldown: "{prefix} &e二维码刷新冷却中，请稍候"
+  blocked: "{prefix} &c获取二维码过于频繁，请稍后再试"
+  overloaded: "{prefix} &e登录服务繁忙，请稍后再试"

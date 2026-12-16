@@ -1,0 +1,34 @@
+# InterMenu API v1 内存菜单。登录入口为 /bokr login 和管理员领取命令。
+# Q、C 各一个。Q 周围保留 3×3 空白，允许在区域外增加其他图标。
+title: "&8哔哩哔哩 · 扫码登录"
+layout:
+  - "         "
+  - "         "
+  - "    Q    "
+  - "         "
+  - "         "
+  - "    C    "
+
+icons:
+  Q:
+    # 与普通 InterMenu 菜单一样，使用 itembase 引用 CraftEngine 资源包中的物品。
+    display:
+      itembase: "craftengine:bokr:transparent"
+      name: "&7正在获取二维码…"
+    icons:
+      20:
+        condition: 'check menu-get bokrState == "ready"'
+        display:
+          # 二维码颜色由当前登录窗口提供，不需要配置 customModelData。
+          itembase: "craftengine:bokr:qrcode"
+          hideTooltip: true
+      10:
+        condition: 'check menu-get bokrState == "retry"'
+        display:
+          itembase: "craftengine:bokr:transparent"
+          name: "&e点击重新获取二维码"
+  C:
+    display:
+      itembase: "craftengine:bokr:transparent"
+      name: "&c关闭"
+

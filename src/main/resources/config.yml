@@ -1,0 +1,85 @@
+#数据库的基本配置
+database:
+  enable: false
+  host: localhost
+  port: 3306
+  user: root
+  password: 123456789
+  database: minecraft
+#B站登录配置
+biliLogin:
+  # 以下均为正整数。刷新、重开、重新连接、领奖登录共享玩家额度。
+  rateLimit:
+    # 同一玩家获取新二维码的最短间隔（秒）
+    cooldown: 5
+    # 同一玩家在滚动 60 秒内最多获取次数
+    maxPerMinute: 6
+    # 全服在滚动 1 秒内最多获取次数
+    globalPerSecond: 5
+    # 全服生成与轮询共用的并发上限，每名玩家最多一个在途请求
+    maxConcurrent: 10
+    # 超出个人分钟额度后，暂停获取新二维码的时长（秒）
+    blockDuration: 60
+  loginPoll:
+    #登录扫码轮询的时间(20tick/秒)
+    #默认每 100 tick 轮询一次
+    waitTime: 100
+    #登录流程的最大轮询次数
+    #达到上限自动结束登录流程
+    number: 12
+    #每进行一次登录轮询时执行的脚本
+    pollAction:
+      #是否开启这个功能
+      enable: true
+      #脚本内容
+      #传入 &code 参数状态码
+      #传入 &counter 剩余轮询次数
+      # 每个状态单独配置 Kether 脚本，留空或删除该项可跳过脚本
+      actions:
+        # 86038 二维码过期
+        expired: |-
+          tell color "&c二维码已过期，请重新获取二维码"
+        # 86101 等待扫码
+        waiting: |-
+          tell color "&c还未扫码，等待扫码中..."
+        # 86090 已扫码，等待手机确认
+        scanned: |-
+          tell color "&c已扫码，等待确认中"
+        # 0 登录成功
+        success: |-
+          tell color "&a登录成功"
+bvids:
+  BV17L411J7HD:
+    #是否已经关注 up 主
+    #不写则默认 false
+    attention: false
+    #投币数量
+    #不写则默认 2
+    coin: 2
+    #是否点了不喜欢
+    #不写则默认 false
+    dislike: false
+    #是否收藏了该视频
+    #不写则默认 true
+    favorite: true
+    #是否点赞了该视频
+    #不写则默认 true
+    like: true
+    #当满足以上所有条件时，执行的 kether 动作
+    actions:
+      tell "谢谢你对该视频的认可!"
+    #当不满足条件时执行，传入 &behavior 表示那一项未完成
+    deny:
+      received: |-
+        tell color "&7该绑定的B站用户已经领取过该视频奖励了，无法重复领取!"
+      attention: |-
+        tell color "&7你还未 &a关注 &7up主 不满足领取条件"
+      coin: |-
+        tell color "&7你还未进行 &a投币 &7不满足领取条件"
+      dislike: |-
+        tell color "&7你对视频做出了 &6踩 &7不满足领取条件"
+      favorite: |-
+        tell color "&7你还未 &a收藏 &7视频 &7不满足领取条件"
+      like: |-
+        tell color "&7你还未进行 &a点赞 &7不满足领取条件"
+

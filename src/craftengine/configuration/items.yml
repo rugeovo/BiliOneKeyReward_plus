@@ -1,0 +1,10 @@
+# 直接引用 resourcepack/assets/bokr/items/ 中的模型，保留二维码的全部着色索引。
+items:
+  bokr:qrcode:
+    material: minecraft:paper
+    data:
+      item_model: bokr:qr49
+  bokr:transparent:
+    material: minecraft:paper
+    data:
+      item_model: bokr:transparent
