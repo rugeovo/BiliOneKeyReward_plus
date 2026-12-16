@@ -6,6 +6,8 @@ order: 0
 
 # 简介
 
+![BiliOneKeyReward 海报](../poster.png)
+
 **BiliOneKeyReward** 让玩家在 Minecraft 菜单中扫码登录哔哩哔哩。您可以为每个视频设置领取条件，玩家满足条件后，插件执行您配置的奖励脚本。
 
 ## 玩家如何领取？

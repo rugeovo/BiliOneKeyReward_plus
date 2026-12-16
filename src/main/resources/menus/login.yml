@@ -1,11 +1,11 @@
 # InterMenu API v1 内存菜单。登录入口为 /bokr login 和管理员领取命令。
 # Q、C 各一个。Q 周围保留 3×3 空白，允许在区域外增加其他图标。
-title: "&8哔哩哔哩 · 扫码登录"
+# 背景图 bokr:login 高度为 204（5 行箱子 GUI），保留 &f 以避免标题灰暗着色。
+title: "&f<shift:-8><image:bokr:login>"
 layout:
   - "         "
   - "         "
   - "    Q    "
-  - "         "
   - "         "
   - "    C    "
 
@@ -25,10 +25,9 @@ icons:
       10:
         condition: 'check menu-get bokrState == "retry"'
         display:
-          itembase: "craftengine:bokr:transparent"
+          itembase: "craftengine:bokr:qr_refresh"
           name: "&e点击重新获取二维码"
   C:
     display:
       itembase: "craftengine:bokr:transparent"
       name: "&c关闭"
-

@@ -1,4 +1,5 @@
 # 直接引用 resourcepack/assets/bokr/items/ 中的模型，保留二维码的全部着色索引。
+# 其余界面图标由 CraftEngine 根据 texture 自动生成平面模型。
 items:
   bokr:qrcode:
     material: minecraft:paper
@@ -8,3 +9,21 @@ items:
     material: minecraft:paper
     data:
       item_model: bokr:transparent
+  bokr:coin:
+    material: minecraft:paper
+    texture: bokr:item/coin
+  bokr:dislike:
+    material: minecraft:paper
+    texture: bokr:item/dislike
+  bokr:favorite:
+    material: minecraft:paper
+    texture: bokr:item/favorite
+  bokr:follow:
+    material: minecraft:paper
+    texture: bokr:item/follow
+  bokr:like:
+    material: minecraft:paper
+    texture: bokr:item/like
+  bokr:qr_refresh:
+    material: minecraft:paper
+    texture: bokr:item/qr_refresh

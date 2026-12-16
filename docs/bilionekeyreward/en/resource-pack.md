@@ -15,12 +15,16 @@ Extract `build/craftengine/BiliOneKeyReward-CraftEngine.zip` into `plugins/Craft
 ```text
 plugins/CraftEngine/resources/bokr/
 ├── pack.yml
-├── configuration/items.yml
+├── configuration/
+│   ├── images.yml
+│   └── items.yml
 └── resourcepack/assets/bokr/
     ├── items/qr49.json
     ├── items/transparent.json
     ├── models/item/qr49.json
-    └── textures/item/white.png
+    └── textures/
+        ├── font/login.png
+        └── item/{coin,dislike,favorite,follow,like,qr_refresh,white}.png
 ```
 
 Run `/ce reload all`, check for item errors and distribute the updated pack to clients. `build/pack/BiliOneKeyReward-1.21.11.zip` contains client resources only. The default menu also requires the item definitions above.

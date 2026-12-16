@@ -6,6 +6,8 @@ order: 0
 
 # Introduction
 
+![BiliOneKeyReward Poster](../poster.png)
+
 **BiliOneKeyReward** lets players sign in to Bilibili by scanning a QR code in Minecraft. Set requirements for each video and run a reward script when a player qualifies.
 
 ## How does a player claim a reward?

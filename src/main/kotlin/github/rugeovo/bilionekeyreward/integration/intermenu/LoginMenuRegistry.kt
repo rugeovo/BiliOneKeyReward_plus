@@ -58,7 +58,7 @@ object LoginMenuRegistry {
                 display.set("itemModel", null)
             }
             val item = display.identifier()
-            if (item == QR || item == TRANSPARENT) required.add(item)
+            if (item.startsWith("craftengine:bokr:")) required.add(item)
         }
 
         val qr = displays.firstOrNull { it.identifier() == QR } ?: variants.getConfigurationSection("20.display")

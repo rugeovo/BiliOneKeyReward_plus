@@ -10,7 +10,7 @@
 | `src/main/java/…/qr` | 服务端与构建工具共享的二维码规格、编码器 |
 | `src/main/resources` | 默认配置、语言文件和 ZXing 许可 |
 | `src/pack/java/…/pack` | 仅在构建时运行的资源包工具 |
-| `src/craftengine` | CraftEngine 的包清单和 `configuration/items.yml` 物品定义。构建时填入版本并从原版 ZIP 提取 `assets/bokr` |
+| `src/craftengine` | CraftEngine 的包清单、`configuration/items.yml`、`configuration/images.yml` 和静态贴图 `resourcepack/`。构建时填入版本并与原版 ZIP 中的 `assets/bokr` 合并 |
 | `src/test/java` | 业务规则、配置、插件 JAR 和资源包测试 |
 | `docs` | 维护指南与原始 PixelQR 设计稿。原稿中的 25×25 是早期方案 |
 | `libs` | ZXing Core 重定位后打包，InterMenu API v1 仅参与编译 |

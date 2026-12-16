@@ -1,0 +1,7 @@
+# 扫码登录界面背景贴图（5 行箱子 GUI，高度 204）
+images:
+  bokr:login:
+    file: bokr:font/login.png
+    font: bokr:default
+    height: 204
+    ascent: 13

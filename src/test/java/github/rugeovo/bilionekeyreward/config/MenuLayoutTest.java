@@ -13,9 +13,11 @@ class MenuLayoutTest {
     @Test void packagedMenuUsesOriginalSlots() throws Exception {
         try (var jar = new JarFile(System.getProperty("pluginJar"))) {
             Map<String, Object> config = new Yaml().load(jar.getInputStream(jar.getEntry("menus/login.yml")));
+            assertEquals("&f<shift:-8><image:bokr:login>", config.get("title"));
             var rows = ((List<?>) config.get("layout")).stream().map(String.class::cast).toList();
+            assertEquals(5, rows.size());
             assertEquals(22, new MenuLayout(rows).getQrSlot());
-            assertEquals(49, String.join("", rows).indexOf('C'));
+            assertEquals(40, String.join("", rows).indexOf('C'));
             var icons = (Map<?, ?>) config.get("icons");
             var q = (Map<?, ?>) icons.get("Q");
             var variants = (Map<?, ?>) q.get("icons");
@@ -23,7 +25,7 @@ class MenuLayoutTest {
             var retry = (Map<?, ?>) variants.get(10);
             assertExternal(q, "transparent");
             assertExternal(ready, "qrcode");
-            assertExternal(retry, "transparent");
+            assertExternal(retry, "qr_refresh");
             assertExternal((Map<?, ?>) icons.get("C"), "transparent");
             assertEquals(true, ((Map<?, ?>) ready.get("display")).get("hideTooltip"));
             assertTrue(ready.get("condition").toString().contains("ready"));

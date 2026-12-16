@@ -11,12 +11,11 @@ order: 7
 ## 默认布局
 
 ```yaml
-title: "&8哔哩哔哩 · 扫码登录"
+title: "&f<shift:-8><image:bokr:login>"
 layout:
   - "         "
   - "         "
   - "    Q    "
-  - "         "
   - "         "
   - "    C    "
 
@@ -34,7 +33,7 @@ icons:
       10:
         condition: 'check menu-get bokrState == "retry"'
         display:
-          itembase: "craftengine:bokr:transparent"
+          itembase: "craftengine:bokr:qr_refresh"
           name: "&e点击重新获取二维码"
   C:
     display:
@@ -46,7 +45,7 @@ icons:
 
 *   布局为 3 至 6 行，每行 9 格。`Q` 和 `C` 各出现一次。给每行加引号，保留前后空格。
 *   `Q` 是二维码中心，周围八格只允许空格或点号。其他按钮放在这块 3×3 区域之外。
-*   `C` 默认在第 6 行第 5 列。需要可见按钮时可将 `icons.C.display.itembase` 改为 `minecraft:barrier`。
+*   `C` 默认在第 5 行第 5 列（对应背景图底部爱心位置）。需要可见按钮时可将 `icons.C.display.itembase` 改为 `minecraft:barrier`。
 
 ## 图标状态
 

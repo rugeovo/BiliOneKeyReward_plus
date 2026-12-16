@@ -15,12 +15,16 @@ order: 0
 ```text
 plugins/CraftEngine/resources/bokr/
 ├── pack.yml
-├── configuration/items.yml
+├── configuration/
+│   ├── images.yml
+│   └── items.yml
 └── resourcepack/assets/bokr/
     ├── items/qr49.json
     ├── items/transparent.json
     ├── models/item/qr49.json
-    └── textures/item/white.png
+    └── textures/
+        ├── font/login.png
+        └── item/{coin,dislike,favorite,follow,like,qr_refresh,white}.png
 ```
 
 执行 `/ce reload all`，确认物品加载成功，再按服务器的下发方式让客户端加载新包。`build/pack/BiliOneKeyReward-1.21.11.zip` 只包含客户端资源，默认菜单还需要上面的物品定义。

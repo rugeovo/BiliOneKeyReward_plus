@@ -93,6 +93,7 @@ val exportCraftEngine = tasks.register<Sync>("exportCraftEngine") {
     inputs.property("pluginVersion", pluginVersion)
     from("src/craftengine/pack.yml") { expand("version" to pluginVersion) }
     from("src/craftengine/configuration") { into("configuration") }
+    from("src/craftengine/resourcepack") { into("resourcepack") }
     from(zipTree(layout.buildDirectory.file("pack/BiliOneKeyReward-1.21.11.zip"))) {
         include("assets/bokr/**")
         into("resourcepack")

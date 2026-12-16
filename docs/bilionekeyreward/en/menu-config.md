@@ -11,12 +11,11 @@ Edit `plugins/BiliOneKeyReward/menus/login.yml`. The plugin registers this windo
 ## Default layout
 
 ```yaml
-title: "&8Bilibili · Scan to sign in"
+title: "&f<shift:-8><image:bokr:login>"
 layout:
   - "         "
   - "         "
   - "    Q    "
-  - "         "
   - "         "
   - "    C    "
 
@@ -34,7 +33,7 @@ icons:
       10:
         condition: 'check menu-get bokrState == "retry"'
         display:
-          itembase: "craftengine:bokr:transparent"
+          itembase: "craftengine:bokr:qr_refresh"
           name: "&eClick to refresh"
   C:
     display:
@@ -46,7 +45,7 @@ icons:
 
 *   Use 3–6 rows of nine slots, with exactly one `Q` and one `C`. Quote rows to preserve spaces.
 *   Center the code on `Q`. Leave its eight neighbors as spaces or dots. Place other buttons outside this 3×3 area.
-*   `C` defaults to row 6, column 5. For a visible button, change `icons.C.display.itembase` to `minecraft:barrier`.
+*   `C` defaults to row 5, column 5 (aligned with the heart on the GUI background). For a visible button, change `icons.C.display.itembase` to `minecraft:barrier`.
 
 ## Icon states
 

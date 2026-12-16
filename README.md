@@ -7,7 +7,15 @@
 **默认环境**　Paper 1.21.11 · Java 21 · InterMenu API v1 · CraftEngine 26.11 · Minecraft Java 版 1.21.11  
 **客户端**　需加载配套资源包，无需安装 Mod 或光影。每次刷新只更新菜单物品，无需重新下载资源包。
 
-[快速部署](#快速部署) · [命令与权限](#命令与权限) · [视频奖励](#视频奖励) · [扫码菜单](#扫码菜单) · [轮询与限流](#轮询与限流) · [升级与故障排查](#升级与故障排查) · [从源码构建](#从源码构建)
+[安全声明](#安全声明) · [快速部署](#快速部署) · [命令与权限](#命令与权限) · [视频奖励](#视频奖励) · [扫码菜单](#扫码菜单) · [轮询与限流](#轮询与限流) · [升级与故障排查](#升级与故障排查) · [从源码构建](#从源码构建)
+
+## 安全声明
+
+> **本项目仅供学习与参考**，请勿用于任何违反相关法律法规或哔哩哔哩服务协议的用途。使用者须自行评估并承担部署、运行及合规风险。
+
+- **不保存用户登录 Cookie**：扫码授权后获取的登录凭证仅在玩家在线期间暂存于服务端内存，仅用于向哔哩哔哩官方接口查询视频互动状态，**不会写入磁盘、日志或数据库，也不会发送至任何第三方服务**。玩家离线、插件卸载或服务器关闭时，内存中的会话凭证会被立即清除。
+- **最小化数据记录**：数据库（`bokr_award_record`）仅保存用于防止重复领奖的玩家游戏名、B 站用户 ID、视频 BV 号与领取时间，不存储任何 Cookie、密码或登录令牌。
+- **使用提醒**：登录二维码包含临时授权信息。请仅在信任的服务器上扫码并核对手机端授权提示，不要公开或截图传播二维码、登录链接与 Cookie。
 
 ## 快速部署
 
@@ -35,12 +43,16 @@
 ```text
 plugins/CraftEngine/resources/bokr/
 ├── pack.yml
-├── configuration/items.yml
+├── configuration/
+│   ├── images.yml
+│   └── items.yml
 └── resourcepack/assets/bokr/
     ├── items/qr49.json
     ├── items/transparent.json
     ├── models/item/qr49.json
-    └── textures/item/white.png
+    └── textures/
+        ├── font/login.png
+        └── item/{coin,dislike,favorite,follow,like,qr_refresh,white}.png
 ```
 
 ### 3. 验证首次登录与领取
@@ -133,12 +145,15 @@ bvids:
 - `icons.Q.display` 定义加载外观。子图标根据 `bokrState` 切换，`ready` 显示二维码，`retry` 显示重试提示。保留状态条件，避免覆盖会话变量 `bokrView`、`bokrState`。
 - 点击 `Q` 刷新或重试，点击 `C` 或按 Esc 关闭。插件负责这两个按钮的点击逻辑。关闭后返回的旧请求会被丢弃。
 
-物品由 [CraftEngine 资源包](src/craftengine/configuration/items.yml) 定义，菜单按 InterMenu 的 `display.itembase` 格式引用。
+物品与背景图由 CraftEngine 资源包（[items.yml](src/craftengine/configuration/items.yml)、[images.yml](src/craftengine/configuration/images.yml)）定义，菜单按 InterMenu 的 `display.itembase` 格式引用。默认标题 `&f<shift:-8><image:bokr:login>` 对应 5 行箱子 GUI 背景图。
 
 | 位置 | 默认外部物品 | 显示方式 |
 | --- | --- | --- |
 | `icons.Q.icons.20.display` | `craftengine:bokr:qrcode` | 每次绘制时自动填入当前玩家的二维码颜色，保留 `hideTooltip: true` |
-| `icons.Q.display`、`icons.Q.icons.10.display`、`icons.C.display` | `craftengine:bokr:transparent` | 透明按钮，悬停显示各自的 `name` |
+| `icons.Q.icons.10.display` | `craftengine:bokr:qr_refresh` | 二维码过期或获取失败时的刷新按钮 |
+| `icons.Q.display`、`icons.C.display` | `craftengine:bokr:transparent` | 透明按钮，悬停显示各自的 `name` |
+
+资源包同时附带 `bokr:coin`、`bokr:dislike`、`bokr:favorite`、`bokr:follow`、`bokr:like` 等互动图标，可在自定义菜单中通过 `craftengine:bokr:<图标名>` 引用。
 
 例如，要让关闭按钮显示自定义图标，将 `icons.C.display.itembase` 改为已注册的 `craftengine:你的命名空间:物品ID`。二维码需要支持 49×49 着色索引的模型。若改用其他二维码物品 ID，请把它放在优先级 `20` 的子图标中，插件会自动补充 `customModelData.colors`。
 
@@ -187,7 +202,7 @@ bvids:
 | --- | --- |
 | 提示扫码菜单缺少物品 | 确认 `plugins/CraftEngine/resources/bokr/configuration/items.yml` 已安装，检查 InterMenu 的 CraftEngine 支持和 `/ce reload all` 的加载日志。 |
 | 菜单中央出现紫黑方块 | 检查客户端实际加载的包是否包含 `assets/bokr/items/qr49.json` 和对应模型、白色纹理。确认没有旧包覆盖同名资源。 |
-| 关闭按钮看不见 | 默认关闭按钮透明。将鼠标移到第 6 行第 5 列查看提示，或将 `icons.C.display.itembase` 改为可见物品，如 `minecraft:barrier`。 |
+| 关闭按钮看不见 | 默认关闭按钮透明，位于第 5 行第 5 列（背景图底部爱心处）。将鼠标移到该格查看提示，或将 `icons.C.display.itembase` 改为可见物品，如 `minecraft:barrier`。 |
 | 二维码出现但无法识别 | 移开鼠标以消除悬停遮罩，检查白边是否完整，尝试增大 GUI 缩放并刷新二维码。 |
 | 显示登录成功但没有奖励 | 单独登录只建立会话。检查是否执行了 `receive`、目标 BV 号是否已配置，以及 `actions` 是否包含实际发奖逻辑。 |
 | 已关注却提示关注条件不符 | 检查 `attention`。默认值 `false` 要求未关注。要求已关注时设为 `true`，同时调整提示文案。 |
